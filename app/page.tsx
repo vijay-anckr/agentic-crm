@@ -123,6 +123,7 @@ export default function HomePage() {
       }
 
       setGeneratedMessages(data.messages || []);
+      setSelectedCustomerIds(new Set());
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
