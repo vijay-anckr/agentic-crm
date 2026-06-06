@@ -7,6 +7,13 @@ interface QueryInputProps {
   loading: boolean;
 }
 
+const SUGGESTED_QUESTIONS = [
+  "Find high-value customers likely to convert for a personal loan this month",
+  "Find salaried customers with good credit score and no existing personal loan",
+  "Find customers with high average balance who may be eligible for a credit card",
+  "Find customers with positive past interactions and no recent contact",
+];
+
 export default function QueryInput({
   value,
   onChange,
@@ -35,6 +42,28 @@ export default function QueryInput({
         className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 resize-none"
         disabled={loading}
       />
+
+      <div className="space-y-2">
+        <p className="text-xs font-medium text-slate-500">Suggested questions</p>
+        <div className="flex flex-wrap gap-2">
+          {SUGGESTED_QUESTIONS.map((question) => (
+            <button
+              key={question}
+              type="button"
+              onClick={() => onChange(question)}
+              disabled={loading}
+              className={`rounded-full border px-3 py-1.5 text-left text-xs transition-colors ${
+                value === question
+                  ? "border-blue-600 bg-blue-50 text-blue-800"
+                  : "border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+              } disabled:cursor-not-allowed disabled:opacity-50`}
+            >
+              {question}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <button
         onClick={onSubmit}
         disabled={loading || !value.trim()}
