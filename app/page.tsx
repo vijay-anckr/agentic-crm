@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import AppHeader from "@/components/AppHeader";
+import ProblemStatement from "@/components/ProblemStatement";
 import QueryInput from "@/components/QueryInput";
 import LeadTable from "@/components/LeadTable";
 import MessagePanel from "@/components/MessagePanel";
@@ -130,19 +132,21 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
-      <header className="border-b border-slate-200 bg-white shadow-sm">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Agentic Banking CRM Assistant
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            AI assistant for Relationship Managers
-          </p>
-        </div>
-      </header>
+      <AppHeader />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
+        <ProblemStatement />
+
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold text-slate-900">
+              Lead Search Assistant
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Ask a natural language question to find and rank high-potential
+              customers.
+            </p>
+          </div>
           <QueryInput
             value={query}
             onChange={setQuery}

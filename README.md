@@ -135,7 +135,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 OPENAI_API_KEY=sk-your-openai-key
 OPENAI_MODEL=gpt-4o-mini
+APP_PASSWORD=your-rm-login-password
+SESSION_SECRET=random-long-string-for-cookie-signing
 ```
+
+`APP_PASSWORD` protects the app — users must sign in at `/login` before accessing the assistant or database explorer.
 
 ### 5. Start development server
 
@@ -143,9 +147,13 @@ OPENAI_MODEL=gpt-4o-mini
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000) and sign in with your `APP_PASSWORD`.
 
-### 6. Deploy to Vercel
+### 6. Explore the database (optional)
+
+Use **Database Explorer** in the nav bar to browse all Supabase tables with descriptions and live sample data.
+
+### 7. Deploy to Vercel
 
 ```bash
 npx vercel
